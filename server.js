@@ -12,8 +12,7 @@ const types = {
   ".svg": "image/svg+xml",
 };
 
-http
-  .createServer((request, response) => {
+function handleRequest(request, response) {
     const requestPath = request.url === "/" ? "/index.html" : request.url.split("?")[0];
     const filePath = path.resolve(root, `.${decodeURIComponent(requestPath)}`);
 
@@ -35,7 +34,12 @@ http
       });
       response.end(data);
     });
-  })
-  .listen(port, () => {
+}
+
+module.exports = handleRequest;
+
+if (require.main === module) {
+  http.createServer(handleRequest).listen(port, () => {
     console.log(`Resume Parser is running at http://localhost:${port}`);
   });
+}
